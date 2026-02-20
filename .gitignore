@@ -1,5 +1,6 @@
 /node_modules
-.next
-.storybook
+/.next
+/.storybook
 /build
-.idea
+/.idea
+/venv
