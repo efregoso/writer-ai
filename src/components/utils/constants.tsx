@@ -11,6 +11,35 @@ export enum LinkType {
 }
 
 
+/*
+* ---------------- SAVED NOTES PANEL ----------------
+*/
+export enum SavedNotesAction {
+    DELETE,
+    UPDATE,
+    SAVE,
+    MERGE,
+    CREATE,
+    CLOSE,
+    SELECT,
+}
+
+export interface SavedNote {
+    id: string;
+    title: string;
+    content: string;
+    lastEdited: Date;
+    className?: string;
+    onClick?: () => void;
+}
+
+export const SAVED_NOTES_PANEL_CONTAINER_CLASSNAME = "saved-notes-panel-container";
+export const SAVED_NOTE_CONTAINER_CLASSNAME = "saved-note-container";
+export const SAVED_NOTE_CLASSNAME = "saved-note";
+export const SAVED_NOTES_TOGGLE_BUTTON_CLASSNAME = "saved-notes-toggle-button";
+export const SAVED_NOTES_CLOSE_BUTTON_CLASSNAME = 'saved-notes-close-button';
+
+
 /**
  * ---------------- SIDEBAR ----------------
  */
@@ -27,31 +56,17 @@ export interface SidebarButton {
 }
 
 /**
- * SIDEBAR: The className of the sidebar button container
+ * SIDEBAR: Classnames for the sidebar component and buttons
  */
 export const SIDEBAR_CONTAINER_CLASSNAME = "sidebar-container";
-
 export const SIDEBAR_BUTTON_CONTAINER_CLASSNAME = "sidebar-button-container";
-
 export const SIDEBAR_TOGGLE_BUTTON_CLASSNAME = "sidebar-toggle-button";
-
-/**
- * The className of all sidebar buttons
- */
 export const SIDEBAR_BUTTON_CLASSNAME = "sidebar-button";
-
-/**
- * The className of the hide sidebar button container
- */
 export const HIDE_SIDEBAR_TOGGLE_CONTAINER_CLASSNAME = "hide-sidebar-toggle-container";
-
-/**
- * The className of the hide sidebar button
- */
 export const HIDE_SIDEBAR_TOGGLE_CLASSNAME = "hide-sidebar-toggle"
 
 /**
- * Collection of buttons that appear in the sidebar
+ * SIDEBAR: BUTTONS
  */
 export const sidebarButtons: SidebarButton[] = [
     {
@@ -92,5 +107,4 @@ export const sidebarButtons: SidebarButton[] = [
  * ---------------- MAIN TEXT AREA ----------------
  */
 export const MAIN_TEXT_EDITOR_CONTAINER_ID = 'main-text-editor-container';
-
 export const MAIN_TEXT_EDITOR_ID = 'main-text-editor';
