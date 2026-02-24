@@ -18,17 +18,22 @@ export interface SidebarButton {
     id: string;
     label: string;
     iconHref?: string;
-    className?: string;
+    classNames?: Array<string>;
     containerClassName?: string,
+    routerLink?: string;
     ariaLabel: string;
-    routerLink: string;
     linkType: LinkType;
+    onClick?: () => void;
 }
 
 /**
- * The className of the sidebar button container
+ * SIDEBAR: The className of the sidebar button container
  */
+export const SIDEBAR_CONTAINER_CLASSNAME = "sidebar-container";
+
 export const SIDEBAR_BUTTON_CONTAINER_CLASSNAME = "sidebar-button-container";
+
+export const SIDEBAR_TOGGLE_BUTTON_CLASSNAME = "sidebar-toggle-button";
 
 /**
  * The className of all sidebar buttons
@@ -55,6 +60,7 @@ export const sidebarButtons: SidebarButton[] = [
         ariaLabel: "A button for toggling the Home page panel",
         routerLink: "https://www.askjeeves.com",
         linkType: LinkType.INTERNAL,
+        onClick: () => { console.log('Home button clicked'); },
     },
     {
         id: 'research-panel-toggle',
@@ -62,6 +68,7 @@ export const sidebarButtons: SidebarButton[] = [
         ariaLabel: 'A button for toggling the integrated research resources panel',
         routerLink: 'https://www.opera.com',
         linkType: LinkType.INTERNAL,
+        onClick: () => { console.log('Research button clicked'); },
     },
     {
         id: 'story-bible-panel-toggle',
@@ -69,6 +76,7 @@ export const sidebarButtons: SidebarButton[] = [
         ariaLabel: 'A button for toggling the integrated story bible panel',
         routerLink: 'https://www.yahoo.com',
         linkType: LinkType.INTERNAL,
+        onClick: () => { console.log('Story bible button clicked'); },
     },
     {
         id: 'saved-notes-panel-toggle',
@@ -76,15 +84,7 @@ export const sidebarButtons: SidebarButton[] = [
         ariaLabel: 'A button for toggling the saved notes panel',
         routerLink: 'https://www.bing.com',
         linkType: LinkType.INTERNAL,
-    },
-    {
-        id: 'hide-sidebar-toggle',
-        label: 'Hide sidebar',
-        className: HIDE_SIDEBAR_TOGGLE_CLASSNAME,
-        containerClassName: HIDE_SIDEBAR_TOGGLE_CONTAINER_CLASSNAME,
-        ariaLabel: 'A toggle button to hide the sidebar',
-        routerLink: 'https://www.writing.com',
-        linkType: LinkType.INTERNAL,
+        onClick: () => { console.log('Saved notes button clicked'); },
     },
 ];
 
